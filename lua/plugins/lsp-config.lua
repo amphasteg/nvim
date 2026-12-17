@@ -16,6 +16,7 @@ local lsps = {
 	"tailwindcss-language-server",
 	"neocmake",
 	"svelte",
+	"basedpyright",
 }
 
 return {
@@ -28,6 +29,17 @@ return {
 			vim.lsp.config(v, { capabilities = capabilities })
 			vim.lsp.enable(v)
 		end
+
+		vim.lsp.config("basedpyright", {
+			capabilities = capabilities,
+			settings = {
+				basedpyright = {
+					analysis = {
+						typeCheckingMode = "off",
+					},
+				},
+			},
+		})
 
 		vim.diagnostic.config({ virtual_text = true, update_in_insert = true })
 	end,
