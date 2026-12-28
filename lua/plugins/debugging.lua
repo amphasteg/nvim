@@ -2,12 +2,14 @@ return {
 	"mfussenegger/nvim-dap",
 	lazy = false,
 	dependencies = {
+		"mfussenegger/nvim-dap-python",
 		"rcarriga/nvim-dap-ui",
 		"theHamsta/nvim-dap-virtual-text",
 		"nvim-neotest/nvim-nio",
 	},
 	config = function()
 		local dap, dapui = require("dap"), require("dapui")
+		require("dap-python").setup("python3")
 
 		dapui.setup({
 			layouts = {
@@ -62,9 +64,9 @@ return {
 			type = "executable",
 			command = "codelldb",
 			detached = false,
-      options = {
-        initialize_timeout_sec = 60
-      }
+			options = {
+				initialize_timeout_sec = 60,
+			},
 		}
 
 		dap.configurations.c = {
@@ -87,8 +89,8 @@ return {
 					argsTable[#argsTable + 1] = k
 				end
 
-        body.config.program = program
-        body.config.args = argsTable
+				body.config.program = program
+				body.config.args = argsTable
 			end
 		end
 

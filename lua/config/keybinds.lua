@@ -51,5 +51,5 @@ vim.keymap.set("n", "<leader>ds", function()
 end)
 
 vim.keymap.set("n", "<leader>?", function()
-	require("dapui").eval(nil, { enter = true })
+	require("dapui").eval(nil, { context = "hover", width = 80, height = 20, enter = true })
 end)

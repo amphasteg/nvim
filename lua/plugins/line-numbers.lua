@@ -2,7 +2,7 @@ return {
 	"shrynx/line-numbers.nvim",
 	opts = {
 		enabled = true, -- or false to disable by default
-		mode = "relative", -- "relative", "absolute", "both", "none"
+		mode = "both", -- "relative", "absolute", "both", "none"
 		format = "abs_rel", -- or "rel_abs"
 		separator = " ",
 		number_fallback = true,
